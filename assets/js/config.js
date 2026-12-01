@@ -161,31 +161,34 @@ const config = {
         },
         {
             id: 'mpix-store-mcp',
-            title: 'MPIX Store MCP Server — AI POS & Catalog Manager',
-            description: 'Enabled conversational store & cashier management for merchants by building an MCP (Model Context Protocol) server deployed on Cloudflare Workers edge, letting users manage online catalogs, update products, and toggle store operations directly via natural language AI prompts.',
+            title: 'MPIX Store MCP & Cashier AI — Full-Store AI Operations',
+            description: 'Powered an in-app multimodal Cashier AI (text, photo, voice) and external MCP clients by building a 50-tool Model Context Protocol server on Cloudflare Workers, Durable Objects, KV, and R2 — letting merchants run POS sales, batch stock intake, purchasing, finance, and Excel/PDF reporting conversationally with atomic human-in-the-loop approvals.',
             longDescription: `
-                <p>Enabled direct conversational control of e-commerce catalogs and cashier operations by developing an edge-ready Model Context Protocol (MCP) server in TypeScript, allowing merchants to manage product inventories, prices, operational hours, and cashier profiles seamlessly through natural language prompts across MCP-compatible AI clients (Claude, Cursor, etc.).</p>
-                <p>Eliminated manual dashboard navigation for busy store owners by exposing a comprehensive suite of declarative MCP tools — covering full product CRUD (create, update, delete, stock & price adjustments), store status toggling (open/closed/maintenance), and active cashier shift configuration — executed via real-time JSON-RPC and SSE streams.</p>
-                <p>Ensured ultra-low latency and global scalability by architecting the server in TypeScript for deployment on Cloudflare Workers edge infrastructure, establishing a lightweight, secure bridge between conversational AI agents and store backend APIs.</p>
+                <p>Transformed store and cashier operations into a conversational, multimodal workflow by pairing a <strong>50-tool Model Context Protocol (MCP) server</strong> on Cloudflare Workers (<code>mcp.mpix.ai</code>) with a built-in <strong>Cashier AI Assistant</strong> inside the React Native &amp; Electron POS app — allowing merchants and staff to run nearly any store operation via text, supplier receipt photos, or native voice notes, as well as from external MCP clients (Claude, Cursor) and a PIN-gated Telegram bot.</p>
+                <p>Engineered complete end-to-end store coverage across 22 read/analytics tools, 23 guarded write tools, and 5 report generators: multi-branch queries, catalog &amp; online publishing CRUD, batch stock intake from receipt photos (<code>add_stock_batch</code>), purchasing with supplier debt journals, FIFO POS checkout &amp; kasbon/open-bill recording, finance account/cash-mutation bookkeeping, and downloadable <strong>Excel (.xlsx) &amp; PDF</strong> reports hosted on Cloudflare R2 with 1-hour expiring links.</p>
+                <p>Built enterprise-grade multi-tenant safety on the edge: every state-changing tool passes through a two-step <strong>atomic confirmation gate</strong> backed by <strong>Cloudflare Durable Objects</strong> (preventing double-execution with read-and-delete atomicity, isolated per tenant and <code>staff_id</code>), combined with OAuth 2.0 &amp; direct cashier token authentication, per-merchant rate limiting (120 req/min), cross-branch write protection, RBAC permission checks, and multi-row approval cards with auto-continue flows inside the cashier UI.</p>
                 <br>
                 <h4>Key Features:</h4>
                 <ul>
-                    <li>Conversational store management via Model Context Protocol (MCP) integration</li>
-                    <li>Full product catalog CRUD (add products, edit descriptions/photos, update prices & variants, manage stock)</li>
-                    <li>Cashier profile & shift configuration (setting cashier profile, role, and terminal ID)</li>
-                    <li>Real-time store operating status control (open/close store & operational modes)</li>
-                    <li>Edge deployment architecture optimized for Cloudflare Workers</li>
-                    <li>Streamable HTTP / SSE (Server-Sent Events) & JSON-RPC communication</li>
+                    <li><strong>50-Tool Production MCP Server:</strong> 22 read/analytics tools, 23 write tools, and 5 report generators covering products, batch stock, POS sales (FIFO), purchasing/kulakan, contacts, finance journals, online orders, and multi-branch operations</li>
+                    <li><strong>Multimodal In-App Cashier AI (Mobile &amp; Desktop):</strong> Supports text prompts, compressed camera/gallery photo attachments (e.g., supplier invoices for batch stock-in), and native voice recording (<code>expo-audio</code>) with transcription</li>
+                    <li><strong>Atomic Human-in-the-Loop Approvals:</strong> Every write/delete action renders structured multi-row approval cards with tool execution traces and auto-continue multi-step confirmation backed by Cloudflare Durable Objects</li>
+                    <li><strong>Instant R2 Report Exports:</strong> 5 dedicated seller report tools (financial, inventory, cashier shifts, customers, staff) generating 1-hour Cloudflare R2 Excel (<code>.xlsx</code>) &amp; PDF download links directly in chat</li>
+                    <li><strong>Multi-Tenant Edge Security:</strong> OAuth 2.0 provider (<code>OAUTH_KV</code>) + direct cashier session tokens (<code>MCP_KV</code>), per-tenant rate limiting, staff-level isolation, cross-branch write guards, audit logging, and Owner PIN-gated Telegram/MCP access</li>
                 </ul>
                 <br>
                 <h4>Technical Stack:</h4>
-                <p>TypeScript, Model Context Protocol (MCP), Cloudflare Workers, Node.js, JSON-RPC, REST API, SSE</p>
+                <p>TypeScript, Model Context Protocol (MCP v2), Cloudflare Workers, Cloudflare Durable Objects, Cloudflare R2, Cloudflare KV, OAuth 2.0, Zod, React Native, Expo, Electron, JSON-RPC, REST API</p>
             `,
-            tags: ['TypeScript', 'Cloudflare Workers', 'MCP Server', 'AI Agent', 'POS', 'E-Commerce'],
+            tags: ['TypeScript', 'MCP Server', 'AI Agent', 'Cloudflare Workers', 'Durable Objects', 'React Native', 'POS'],
             imageUrls: [
+                'assets/images/mpix-mcp/6.jpeg',
+                'assets/images/mpix-mcp/4.jpeg',
+                'assets/images/mpix-mcp/5.jpeg',
+                'assets/images/mpix-mcp/7.jpeg',
+                'assets/images/mpix-mcp/3.png',
                 'assets/images/mpix-mcp/1.png',
                 'assets/images/mpix-mcp/2.png',
-                'assets/images/mpix-mcp/3.png',
             ],
             liveUrl: 'https://mcp.mpix.ai/mcp',
             sourceUrl: '#'
