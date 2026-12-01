@@ -97,13 +97,44 @@ const config = {
             sourceUrl: '#',
         },
         {
-            id: 'cuanki-finance-companion',
-            title: 'Cuanki — AI Personal Finance Companion',
-            description: 'Built a gamified personal finance companion combining an 8-mood interactive mascot, adaptive daily budgeting, multi-wallet & virtual pocket savings, and an 11-tool AI chat + MCP backend on Cloudflare Workers & D1.',
+            id: 'cuanki-ai-assistant',
+            title: 'Cuanki AI — Agentic Personal Finance Assistant',
+            description: 'Built a tool-calling AI financial assistant on Cloudflare Workers AI (DeepSeek with Llama 3.3 failover) and a stateless MCP server — enabling natural-language expense logging, live affordability checks, interactive wallet/goal disambiguation, and dual-persona coaching.',
             longDescription: `
-                <p>Built a cross-platform personal finance companion in React Native (Expo SDK 54) designed to make daily expense tracking effortless and engaging — pairing a responsive 3-tab interface (Overview, History, Reports) with an 8-mood animated mascot, 48 custom emotes, a 580-template smart speech engine, streak &amp; level progression, and a dual-persona tone (supportive or playful roast).</p>
-                <p>Engineered a complete cashflow and planning system featuring payday-aware adaptive daily budgets with auto-allocation presets (50/30/20, 70/20/10, Safe-to-Spend), multi-wallet management (Cash, Bank, E-Wallet, Savings) with transfers and balance reconciliation, and virtual pocket saving goals (Celengan) that earmark funds inside linked wallets — supporting both target-based and ongoing targetless savings alongside behavioral analytics and Excel/CSV report export.</p>
-                <p>Architected an edge-first companion backend using Hono on Cloudflare Workers and Cloudflare D1 — delivering cloud sync, an 11-tool conversational AI financial assistant powered by DeepSeek on Cloudflare Workers AI with a stateless JSON-RPC 2.0 MCP server interface, and Cloudflare Cron-scheduled FCM HTTP v1 reminders tailored to each user's streak and persona.</p>
+                <p>Built an edge-native agentic financial assistant running on Cloudflare Workers AI with DeepSeek as the primary model and automatic failover to Llama 3.3 70B — orchestrating multi-turn tool execution (up to 5 tool calls per turn with 10-turn conversation memory), reasoning-tag cleanup, and deterministic persona-matched fallbacks for low-latency mobile chat.</p>
+                <p>Engineered 11 financial domain tools shared across both the in-app chat agent and a JWT-authenticated stateless MCP (JSON-RPC 2.0) server — enforced with strict intent-safety guardrails so purchase-permission questions ("can I buy lunch for 35k today?") always cross-check live wallet balances and daily/cycle budgets, while inter-wallet transfers, balance adjustments, and goal deposits are never mislogged as expenses.</p>
+                <p>Designed a human-in-the-loop chat UX in React Native where ambiguous requests render one-tap disambiguation chips (<code>pendingAction</code> to pick a source wallet, saving goal, or quick action) alongside tappable auto-logged transaction cards for instant editing, dual-persona coaching (supportive vs. witty roast), and an offline Indonesian natural-language parser supporting multi-item phrases and Rupiah slang.</p>
+                <br>
+                <h4>Key Features:</h4>
+                <ul>
+                    <li>Edge tool-calling AI agent on Cloudflare Workers AI (DeepSeek primary + Llama 3.3 70B automatic failover)</li>
+                    <li>11 financial tools shared with a JWT-scoped stateless MCP (JSON-RPC 2.0) server covering transactions, wallets, transfers, balance reconciliation, saving goals, habits &amp; summaries</li>
+                    <li>Real-time purchase affordability advisor cross-checking live wallet balances, remaining daily allowance, and cycle savings targets</li>
+                    <li>Human-in-the-loop interactive disambiguation chips (<code>pendingAction</code>) and tappable logged-transaction edit cards inside chat bubbles</li>
+                    <li>Context-aware dual persona (supportive vs. witty roast) injected with live budget, streak, and payday-cycle context</li>
+                    <li>Offline Indonesian NLP fallback parser supporting multi-item splitting and Rupiah slang (<code>gopek</code>–<code>cepek</code>, <code>rb</code>/<code>jt</code>)</li>
+                </ul>
+                <br>
+                <h4>Technical Stack:</h4>
+                <p>TypeScript, Cloudflare Workers AI (DeepSeek, Llama 3.3 70B), MCP (JSON-RPC 2.0), Hono, Cloudflare Workers, Cloudflare D1, Zod, React Native, Expo, Zustand</p>
+            `,
+            tags: ['AI Agent', 'Cloudflare Workers AI', 'DeepSeek', 'MCP Server', 'TypeScript', 'React Native', 'Fintech'],
+            imageUrls: [
+                'assets/images/cuanki-ai/1.jpeg',
+                'assets/images/cuanki-ai/2.jpeg',
+                'assets/images/cuanki-ai/3.jpeg',
+            ],
+            liveUrl: '#',
+            sourceUrl: '#',
+        },
+        {
+            id: 'cuanki-finance-companion',
+            title: 'Cuanki — Gamified Personal Finance App',
+            description: 'Built a gamified personal finance app featuring an 8-mood interactive mascot, payday-aware adaptive daily budgeting, multi-wallet & virtual pocket saving goals, behavioral analytics, and Cloudflare D1 cloud sync.',
+            longDescription: `
+                <p>Built a cross-platform personal finance app in React Native (Expo SDK 54) designed to make daily expense tracking effortless and habit-forming — pairing a responsive 3-tab interface (Overview, History, Reports) with an 8-mood animated mascot, 48 custom emotes, a 580-template contextual speech engine, daily quests, and streak &amp; level progression.</p>
+                <p>Engineered a complete cashflow and planning engine featuring payday-aware adaptive daily budgets with auto-allocation presets (50/30/20, 70/20/10, Safe-to-Spend), multi-wallet management (Cash, Bank, E-Wallet, Savings) with inter-wallet transfers and balance reconciliation, and virtual pocket saving goals (Celengan) that earmark funds inside linked wallets — supporting both target-based and ongoing targetless savings.</p>
+                <p>Backed by an edge-first Hono API on Cloudflare Workers and Cloudflare D1 delivering seamless cloud sync, behavioral spending analytics (weekly comparisons, month-end burn forecasts, habit tips), one-tap Excel (.xlsx) &amp; CSV report exports, and Cloudflare Cron-scheduled FCM HTTP v1 daily check-in and No-Spend reminders.</p>
                 <br>
                 <h4>Key Features:</h4>
                 <ul>
@@ -111,15 +142,14 @@ const config = {
                     <li>Adaptive daily budgeting synced to monthly/weekly payday cycles with auto-allocation planner and tomorrow's allowance projection</li>
                     <li>Multi-wallet tracking (Cash, Bank, E-Wallet, Savings) with inter-wallet transfers, balance reconciliation, and free vs. earmarked balance breakdown</li>
                     <li>Virtual pocket saving goals (Celengan) supporting target-based &amp; targetless ongoing savings, leftover budget prompts, withdrawals, and goal archiving</li>
-                    <li>11-tool AI financial chat assistant (DeepSeek via Cloudflare Workers AI) + stateless MCP JSON-RPC 2.0 server for natural-language logging, transfers, goals &amp; summaries</li>
                     <li>Behavioral spending analytics (weekly comparisons, month-end burn forecast, habit tips) plus one-tap Excel (.xlsx) &amp; CSV monthly report export</li>
                     <li>Cloudflare D1 cloud sync and Cron-scheduled FCM HTTP v1 daily check-in &amp; No-Spend reminders</li>
                 </ul>
                 <br>
                 <h4>Technical Stack:</h4>
-                <p>React Native, Expo (SDK 54), Expo Router, TypeScript, NativeWind, Redux Toolkit, Zustand, React Native Reanimated, Hono, Cloudflare Workers, Cloudflare D1, Cloudflare Workers AI (DeepSeek), MCP (JSON-RPC 2.0), Zod, Firebase Cloud Messaging (FCM), SheetJS (xlsx)</p>
+                <p>React Native, Expo (SDK 54), Expo Router, TypeScript, NativeWind, Redux Toolkit, Zustand, React Native Reanimated, Hono, Cloudflare Workers, Cloudflare D1, Zod, Firebase Cloud Messaging (FCM), SheetJS (xlsx)</p>
             `,
-            tags: ['React Native', 'Expo', 'TypeScript', 'Cloudflare Workers', 'Cloudflare D1', 'AI Agent', 'Fintech'],
+            tags: ['React Native', 'Expo', 'TypeScript', 'Cloudflare Workers', 'Cloudflare D1', 'Fintech', 'Gamification'],
             imageUrls: [
                 'assets/images/cuanki/1.png',
                 'assets/images/cuanki/2.png',
